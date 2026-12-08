@@ -3,26 +3,30 @@ import { IconCheck, IconSend } from "./Icons";
 
 const EMPTY = { n: "", o: "", e: "", q: "General Inquiry", m: "" };
 
-/* Builds a copyable inquiry text (no backend), same as the original page.
+/* Sends the inquiry to /api/contact. If sending fails, shows a copyable text instead so it is not lost.
    variant="page" (/contact): no heading, placeholders, message required, send icon,
-   and an "Open in email" button on the result. */
+   and an "Open in email" button on the fallback. */
 export default function ContactForm({ variant }) {
   const page = variant === "page";
   const ph = (text) => (page ? text : undefined);
   const [v, setV] = useState(EMPTY);
   const [err, setErr] = useState("");
   const [done, setDone] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [out, setOut] = useState("");
   const [copyLabel, setCopyLabel] = useState("Copy inquiry");
   const nRef = useRef(null);
   const eRef = useRef(null);
   const mRef = useRef(null);
+  const trapRef = useRef(null);
   const outRef = useRef(null);
 
   const set = (k) => (ev) => setV((s) => ({ ...s, [k]: ev.target.value }));
 
-  const onSubmit = (ev) => {
+  const onSubmit = async (ev) => {
     ev.preventDefault();
+    if (sending) return;
     const g = (k) => (v[k] || "").trim();
     if (!g("n")) {
       setErr("Please add your name.");
@@ -43,6 +47,26 @@ export default function ContactForm({ variant }) {
     setOut(
       "SEDAAPI inquiry\nType: " + g("q") + "\nName: " + g("n") + "\nOrganization: " + (g("o") || "-") + "\nEmail: " + g("e") + "\nMessage: " + (g("m") || "-")
     );
+    setSending(true);
+    let ok = false;
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: g("n"), organization: g("o"), email: g("e"), type: g("q"), message: g("m"), website: trapRef.current.value }),
+      });
+      if (r.status === 400 || r.status === 429) {
+        setErr((await r.json()).error);
+        return;
+      }
+      ok = r.ok;
+    } catch {
+      /* network problem: fall through to the copyable text */
+    } finally {
+      setSending(false);
+    }
+    if (ok) setV(EMPTY);
+    setSent(ok);
     setDone(true);
   };
 
@@ -104,24 +128,36 @@ export default function ContactForm({ variant }) {
             Message
             <textarea id="m" ref={mRef} name="message" placeholder={ph("Tell us briefly about your interest in collaboration.")} required={page} value={v.m} onChange={set("m")}></textarea>
           </label>
+          <div aria-hidden="true" style={{ position: "absolute", left: "-9999px" }}>
+            <input ref={trapRef} name="website" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
           <p className="err" id="err" aria-live="polite">
             {err}
           </p>
-          <button className="btn primary" type="submit" style={{ justifyContent: "center" }}>
-            Submit Inquiry <span className="ar">{page ? <IconSend /> : "→"}</span>
+          <button className="btn primary" type="submit" disabled={sending} style={{ justifyContent: "center" }}>
+            {sending ? "Sending..." : "Submit Inquiry"} <span className="ar">{page ? <IconSend /> : "→"}</span>
           </button>
           <p className="small">Your information is used only to respond to your inquiry.</p>
         </form>
       </div>
       <div className={`done${done ? " show" : ""}`} id="done" aria-live="polite">
-        {done && (
+        {done && sent && (
           <>
             <div className="check">
               <IconCheck sw={2.4} />
             </div>
-            <h3>Your inquiry is ready</h3>
+            <h3>Thank you, your message has been sent</h3>
+            <p className="small">We respond within a few business days.</p>
+            <button className="copy" type="button" onClick={() => setDone(false)}>
+              Send another message
+            </button>
+          </>
+        )}
+        {done && !sent && (
+          <>
+            <h3>We could not send your message</h3>
             <p className="small">
-              Copy it and send it to <b>info@sedaapi.ai</b>. We respond within a few business days.
+              Please copy it and email it to <b>info@sedaapi.ai</b>. We respond within a few business days.
             </p>
             <div className="out" id="out" ref={outRef}>
               {out}

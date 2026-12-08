@@ -47,14 +47,13 @@ export default function Statement({ card = false }) {
         <p className="st-sub">
           We welcome conversations with healthcare organizations, technology partners, institutions, and strategic investors.
         </p>
-        <div className="st-cta">
-          <Link className="btn primary" href="/contact">
-            Become a Partner <span className="ar">→</span>
-          </Link>
-          <Link className="btn light" href="/about">
-            About SEDAAPI
-          </Link>
-        </div>
+        {card && (
+          <div className="st-cta">
+            <Link className="btn primary" href="/contact">
+              Become a Partner <span className="ar">→</span>
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

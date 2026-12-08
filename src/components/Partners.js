@@ -1,4 +1,3 @@
-import Link from "next/link";
 import SectionHead from "./SectionHead";
 
 const PARTNERS = [
@@ -26,11 +25,6 @@ export default function Partners() {
               <strong className="ct">{p}</strong>
             </div>
           ))}
-        </div>
-        <div className="center-cta rv">
-          <Link className="btn primary" href="/contact">
-            Become a Partner <span className="ar">→</span>
-          </Link>
         </div>
       </div>
     </section>

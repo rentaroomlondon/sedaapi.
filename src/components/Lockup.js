@@ -1,9 +1,8 @@
-/* Brand logo + slogan, used in the footer. */
+/* Brand logo, used in the footer. */
 export default function Lockup({ className = "" }) {
   return (
     <div className={`lockup${className ? " " + className : ""}`}>
-      <img className="lk-logo" src="/logo.png" alt="SEDAAPI logo" width="476" height="340" />
-      <p className="slogan">Where Intelligence Meets Humanity</p>
+      <img className="lk-logo" src="/asset/sedaapi.png" alt="SEDAAPI" width="953" height="681" loading="lazy" />
     </div>
   );
 }

@@ -21,7 +21,6 @@ export default function Document() {
         <meta charSet="utf-8" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="64x64" />
-        <link rel="icon" href="/icon-dark.png" type="image/png" sizes="64x64" media="(prefers-color-scheme: dark)" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

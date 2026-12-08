@@ -9,7 +9,7 @@ import HubVisual from "@/components/HubVisual";
 import Statement from "@/components/Statement";
 import Footer from "@/components/Footer";
 import ToTop from "@/components/ToTop";
-import { DOMAINS } from "@/components/Industry";
+import { DOMAINS, Highlights } from "@/components/Industry";
 import { IconHospital, IconShieldPlus, IconGov, IconHeartPulse, IconServer, IconChip } from "@/components/Icons";
 import useReveal from "@/hooks/useReveal";
 
@@ -70,6 +70,7 @@ export default function IndustryFocus() {
                 <SkillCard key={d.title} num={String(i + 1).padStart(2, "0")} {...d} />
               ))}
             </div>
+            <Highlights />
           </div>
         </section>
 

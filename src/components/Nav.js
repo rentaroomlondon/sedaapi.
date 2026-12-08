@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 
 const LINKS = [
   { id: "top", label: "Home" },
+  { id: "about", label: "About SEDAAPI" },
   { id: "industry", label: "Industry Focus" },
   { id: "partners", label: "Partnerships" },
-  { id: "about", label: "About" },
   { id: "start", label: "Contact" },
 ];
 
@@ -60,11 +60,7 @@ export default function Nav({ page }) {
     <header className={`nav bleed${open ? " open" : ""}`}>
       <div className="wrap">
         <a className="brand" href={page ? "/" : "#top"} aria-label="SEDAAPI home">
-          <img className="b-logo" src="/logo.png" alt="SEDAAPI logo" width="476" height="340" />
-          <small>
-            Where Intelligence
-            <br /> Meets Humanity
-          </small>
+          <img className="b-logo" src="/img/logo-ar-header.webp" alt="SEDAAPI logo" width="337" height="240" />
         </a>
         <nav className="nav-links" id="navLinks" aria-label="Sections">
           {LINKS.map((l, i) => {

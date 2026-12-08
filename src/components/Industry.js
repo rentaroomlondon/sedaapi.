@@ -3,13 +3,33 @@ import { CAPABILITIES } from "./Marquee";
 import { IconHospital, IconShieldPlus, IconGov, IconHeartPulse, IconServer, IconChip } from "./Icons";
 
 export const DOMAINS = [
-  { icon: IconHospital, title: "Healthcare Providers", text: "Supporting hospitals, clinics, and healthcare organizations on their digital transformation journey." },
+  { icon: IconChip, title: "Artificial Intelligence", text: "Exploring AI-driven innovation to support future-ready healthcare services." },
   { icon: IconShieldPlus, title: "Health Insurance", text: "Facilitating collaboration across the healthcare ecosystem through digital connectivity." },
   { icon: IconGov, title: "Government & Public Sector", text: "Supporting national initiatives focused on digital innovation and smart healthcare." },
   { icon: IconHeartPulse, title: "Digital Health", text: "Developing intelligent technologies that improve healthcare accessibility and efficiency." },
   { icon: IconServer, title: "Enterprise Technology", text: "Delivering scalable software solutions for enterprise organizations." },
-  { icon: IconChip, title: "Artificial Intelligence", text: "Exploring AI-driven innovation to support future-ready healthcare services." },
+  { icon: IconHospital, title: "Healthcare Providers", text: "Supporting hospitals, clinics, and healthcare organizations on their digital transformation journey." },
 ];
+
+const HIGHLIGHTS = [
+  ["Saudi", "Market Focus"],
+  ["Vision", "2030 Aligned"],
+  ["Enterprise", "Grade"],
+  ["Strategic", "Partnerships"],
+];
+
+export function Highlights() {
+  return (
+    <div className="impact rv">
+      {HIGHLIGHTS.map(([big, small]) => (
+        <div key={big}>
+          <b>{big}</b>
+          <span>{small}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Industry() {
   return (
@@ -33,6 +53,7 @@ export default function Industry() {
             </div>
           ))}
         </div>
+        <Highlights />
         <div className="caps rv">
           <p className="eyebrow">Our Capabilities</p>
           <h3>A broad foundation of enterprise expertise</h3>

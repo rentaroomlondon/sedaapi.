@@ -1,3 +1,4 @@
+import Globe from "./Globe";
 import SectionHead from "./SectionHead";
 import SkillCard from "./SkillCard";
 import { IconBulb, IconPeople, IconTarget } from "./Icons";
@@ -19,14 +20,19 @@ export default function About() {
           title="A Saudi technology company with a clear purpose"
           lede="SEDAAPI advances the digital transformation of healthcare through intelligent software, enterprise capabilities, and long-horizon partnerships."
         />
-        <div className="purpose rv">
-          <h3>Innovation with Purpose</h3>
-          <p>
-            SEDAAPI is dedicated to advancing digital transformation across the healthcare ecosystem through innovative technologies and
-            collaborative partnerships. We support healthcare organizations, technology providers, and strategic stakeholders with scalable
-            digital solutions that improve efficiency, interoperability, and long-term sustainability — built on innovation, collaboration,
-            and alignment with Saudi Arabia&apos;s Vision 2030.
-          </p>
+        <div className="split about-intro">
+          <div className="purpose rv rv-l">
+            <h3>Innovation with Purpose</h3>
+            <p>
+              SEDAAPI is dedicated to advancing digital transformation across the healthcare ecosystem through innovative technologies and
+              collaborative partnerships. We support healthcare organizations, technology providers, and strategic stakeholders with scalable
+              digital solutions that improve efficiency, interoperability, and long-term sustainability — built on innovation, collaboration,
+              and alignment with Saudi Arabia&apos;s Vision 2030.
+            </p>
+          </div>
+          <div className="rv rv-r">
+            <Globe />
+          </div>
         </div>
         <div className="skills">
           {VALUES.map((v, i) => (
