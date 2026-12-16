@@ -7,12 +7,13 @@ const LINKS = [
   { id: "industry", label: "Industry Focus" },
   { id: "partners", label: "Partnerships" },
   { id: "start", label: "Contact" },
+  { id: "assistant", label: "MedIntel Chat" },
 ];
 
 /* Links in PAGE_HREFS always open their own page. Sub-pages pass `page` (e.g. "industry"):
    other links then point back to the home page sections, and the matching link is
    highlighted instead of using scroll-spy. */
-const PAGE_HREFS = { industry: "/industry-focus", partners: "/partnerships", about: "/about", start: "/contact" };
+const PAGE_HREFS = { industry: "/industry-focus", partners: "/partnerships", about: "/about", start: "/contact", assistant: "/assistant" };
 
 export default function Nav({ page }) {
   const hrefFor = (id) => PAGE_HREFS[id] || (page ? (id === "top" ? "/" : `/#${id}`) : `#${id}`);
